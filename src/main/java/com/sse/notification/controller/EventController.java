@@ -117,7 +117,7 @@ public class EventController {
         ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
         executor.scheduleAtFixedRate(() -> {
             try {
-                emitter.send(SseEmitter.event().comment("heartbeat"));
+                emitter.send(SseEmitter.event().comment(" heartbeat"));
             } catch (IOException e) {
                 executor.shutdown();
             }

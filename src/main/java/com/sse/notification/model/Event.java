@@ -1,6 +1,9 @@
 package com.sse.notification.model;
 
 import jakarta.persistence.*;
+import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.JdbcTypeCode;
+
 import java.time.Instant;
 
 @Entity
@@ -17,6 +20,7 @@ public class Event {
     @Column(name = "event_type", nullable = false, length = 255)
     private String eventType;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb", nullable = false)
     private String payload;
 
